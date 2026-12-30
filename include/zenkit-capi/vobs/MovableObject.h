@@ -92,7 +92,12 @@ ZKC_API ZkString ZkContainer_getKey(ZkContainer const* slf);
 ZKC_API void ZkContainer_setKey(ZkContainer* slf, ZkString key);
 ZKC_API ZkString ZkContainer_getPickString(ZkContainer const* slf);
 ZKC_API void ZkContainer_setPickString(ZkContainer* slf, ZkString pickString);
-ZKC_API ZkString ZkContainer_getContents(ZkContainer const* slf);
+ZKC_API ZkSize ZkContainer_getPackedItemCount(ZkContainer const* slf);
+ZKC_API void ZkContainer_getPackedItem(ZkContainer const* slf, ZkSize i, ZkString* instance, int* amount);
+ZKC_API void ZkContainer_clearPackedItems(ZkContainer* slf);
+ZKC_API void ZkContainer_removePackedItem(ZkContainer* slf, ZkSize i);
+ZKC_API void ZkContainer_setPackedItem(ZkContainer* slf, ZkSize i, ZkString instance, int amount);
+ZKC_API void ZkContainer_addPackedItem(ZkContainer* slf, ZkString instance, int amount);
 ZKC_API void ZkContainer_setContents(ZkContainer* slf, ZkString contents);
 
 ZKC_API ZkSize ZkContainer_getItemCount(ZkContainer const* slf);

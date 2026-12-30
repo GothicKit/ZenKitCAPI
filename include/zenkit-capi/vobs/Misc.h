@@ -335,7 +335,12 @@ ZKC_API void ZkNpc_setMission(ZkNpc* slf, ZkSize i, int v);
 ZKC_API int const* ZkNpc_getAiVars(ZkNpc const* slf, ZkSize* len);
 ZKC_API void ZkNpc_setAiVars(ZkNpc const* slf, int const* vars, ZkSize len);
 
-ZKC_API ZkString ZkNpc_getPacked(ZkNpc const* slf, ZkSize i);
+ZKC_API ZkSize ZkNpc_getPackedItemCount(ZkNpc const* slf, ZkSize category);
+ZKC_API void ZkNpc_getPackedItem(ZkNpc const* slf, ZkSize category, ZkSize i, ZkString* instance, int* amount);
+ZKC_API void ZkNpc_clearPackedItems(ZkNpc* slf, ZkSize category);
+ZKC_API void ZkNpc_removePackedItem(ZkNpc* slf, ZkSize category, ZkSize i);
+ZKC_API void ZkNpc_setPackedItem(ZkNpc* slf, ZkSize category, ZkSize i, ZkString instance, int amount);
+ZKC_API void ZkNpc_addPackedItem(ZkNpc* slf, ZkSize category, ZkString instance, int amount);
 ZKC_API void ZkNpc_setPacked(ZkNpc const* slf, ZkSize i, ZkString v);
 
 ZKC_API ZkNpcTalent* ZkNpcTalent_new(void);

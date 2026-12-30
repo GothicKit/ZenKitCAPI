@@ -1346,18 +1346,58 @@ void ZkNpc_setAiVars(ZkNpc const* slf, int const* vars, ZkSize len) {
 	memcpy(SLF->aivar, vars, len * sizeof(*SLF->aivar));
 }
 
-ZkString ZkNpc_getPacked(ZkNpc const* slf, ZkSize i) {
+ZkSize ZkNpc_getPackedItemCount(ZkNpc const* slf, ZkSize category) {
 	ZKC_TRACE_FN();
 	ZKC_CHECK_NULL(slf);
-	ZKC_CHECK_LENA(zenkit::VNpc::packed_count, i);
-	return SLF->packed[i].c_str();
+	ZKC_CHECK_LENA(zenkit::VNpc::packed_count, category);
+	return SLF->packed[category].size();
+}
+
+void ZkNpc_getPackedItem(ZkNpc const* slf, ZkSize category, ZkSize i, ZkString* instance, int* amount) {
+	ZKC_TRACE_FN();
+	ZKC_CHECK_NULLV(slf, instance, amount);
+	ZKC_CHECK_LENAV(zenkit::VNpc::packed_count, category);
+	ZKC_CHECK_LENV(SLF->packed[category], i);
+
+	*instance = SLF->packed[category][i].instance.c_str();
+	*amount = SLF->packed[category][i].amount;
+}
+
+void ZkNpc_clearPackedItems(ZkNpc* slf, ZkSize category) {
+	ZKC_TRACE_FN();
+	ZKC_CHECK_NULLV(slf);
+	ZKC_CHECK_LENAV(zenkit::VNpc::packed_count, category);
+	SLF->packed[category].clear();
+}
+
+void ZkNpc_removePackedItem(ZkNpc* slf, ZkSize category, ZkSize i) {
+	ZKC_TRACE_FN();
+	ZKC_CHECK_NULLV(slf);
+	ZKC_CHECK_LENAV(zenkit::VNpc::packed_count, category);
+	ZKC_CHECK_LENV(SLF->packed[category], i);
+	SLF->packed[category].erase(SLF->packed[category].begin() + static_cast<long>(i));
+}
+
+void ZkNpc_setPackedItem(ZkNpc* slf, ZkSize category, ZkSize i, ZkString instance, int amount) {
+	ZKC_TRACE_FN();
+	ZKC_CHECK_NULLV(slf, instance);
+	ZKC_CHECK_LENAV(zenkit::VNpc::packed_count, category);
+	ZKC_CHECK_LENV(SLF->packed[category], i);
+	SLF->packed[category][i] = {instance, amount};
+}
+
+void ZkNpc_addPackedItem(ZkNpc* slf, ZkSize category, ZkString instance, int amount) {
+	ZKC_TRACE_FN();
+	ZKC_CHECK_NULLV(slf, instance);
+	ZKC_CHECK_LENAV(zenkit::VNpc::packed_count, category);
+	SLF->packed[category].push_back({instance, amount});
 }
 
 void ZkNpc_setPacked(ZkNpc const* slf, ZkSize i, ZkString v) {
 	ZKC_TRACE_FN();
-	ZKC_CHECK_NULLV(slf);
+	ZKC_CHECK_NULLV(slf, v);
 	ZKC_CHECK_LENAV(zenkit::VNpc::packed_count, i);
-	SLF->packed[i] = v;
+	SLF->packed[i] = zenkit::PackedItem::parse(v);
 }
 
 ZkNpcTalent* ZkNpcTalent_new(void) {

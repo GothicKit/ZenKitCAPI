@@ -284,16 +284,51 @@ void ZkContainer_setPickString(ZkContainer* slf, ZkString pickString) {
 	SLF->pick_string = pickString;
 }
 
-ZkString ZkContainer_getContents(ZkContainer const* slf) {
+ZkSize ZkContainer_getPackedItemCount(ZkContainer const* slf) {
 	ZKC_TRACE_FN();
 	ZKC_CHECK_NULL(slf);
-	return SLF->contents.c_str();
+	return SLF->contents.size();
+}
+
+void ZkContainer_getPackedItem(ZkContainer const* slf, ZkSize i, ZkString* instance, int* amount) {
+	ZKC_TRACE_FN();
+	ZKC_CHECK_NULLV(slf, instance, amount);
+	ZKC_CHECK_LENV(SLF->contents, i);
+
+	*instance = SLF->contents[i].instance.c_str();
+	*amount = SLF->contents[i].amount;
+}
+
+void ZkContainer_clearPackedItems(ZkContainer* slf) {
+	ZKC_TRACE_FN();
+	ZKC_CHECK_NULLV(slf);
+	SLF->contents.clear();
+}
+
+void ZkContainer_removePackedItem(ZkContainer* slf, ZkSize i) {
+	ZKC_TRACE_FN();
+	ZKC_CHECK_NULLV(slf);
+	ZKC_CHECK_LENV(SLF->contents, i);
+	SLF->contents.erase(SLF->contents.begin() + static_cast<long>(i));
+}
+
+void ZkContainer_setPackedItem(ZkContainer* slf, ZkSize i, ZkString instance, int amount) {
+	ZKC_TRACE_FN();
+	ZKC_CHECK_NULLV(slf, instance);
+	ZKC_CHECK_LENV(SLF->contents, i);
+	SLF->contents[i] = {instance, amount};
+}
+
+void ZkContainer_addPackedItem(ZkContainer* slf, ZkString instance, int amount) {
+	ZKC_TRACE_FN();
+	ZKC_CHECK_NULLV(slf, instance);
+	SLF->contents.push_back({instance, amount});
 }
 
 void ZkContainer_setContents(ZkContainer* slf, ZkString contents) {
 	ZKC_TRACE_FN();
-	ZKC_CHECK_NULLV(slf);
-	SLF->contents = contents;
+	ZKC_CHECK_NULLV(slf, contents);
+	SLF->contents = zenkit::PackedItem::parse(contents, true);
 }
 
 ZkSize ZkContainer_getItemCount(ZkContainer const* slf) {
